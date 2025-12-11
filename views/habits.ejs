@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<h2>All Habits</h2>
+
+<p><a href="/habits/new">Add a new habit</a></p>
+
+<% if (habits.length === 0) { %>
+  <p>No habits yet. Why not add one?</p>
+<% } else { %>
+  <ul class="habit-list">
+    <% habits.forEach(habit => { %>
+      <li>
+        <strong><%= habit.name %></strong><br>
+        <span><%= habit.description || 'No description' %></span><br>
+        <small>Created: <%= habit.created_at.toISOString().slice(0, 10) %></small>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>

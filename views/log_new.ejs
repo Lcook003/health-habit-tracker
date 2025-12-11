@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<h2>Add Log</h2>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/logs/new" method="POST" class="form">
+  <label>
+    Habit:<br>
+    <select name="habit_id" required>
+      <option value="">-- Choose a habit --</option>
+      <% habits.forEach(habit => { %>
+        <option value="<%= habit.id %>"><%= habit.name %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    Date:<br>
+    <input type="date" name="log_date" required>
+  </label>
+
+  <label>
+    Notes (optional):<br>
+    <textarea name="notes" rows="3"></textarea>
+  </label>
+
+  <button type="submit">Save Log</button>
+</form>
+
+<%- include('partials/footer') %>

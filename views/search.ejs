@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<h2>Search Logs</h2>
+
+<form action="/search/results" method="GET" class="form">
+  <label>
+    Habit name contains:<br>
+    <input type="text" name="habit_name" placeholder="e.g. water">
+  </label>
+
+  <label>
+    From date:<br>
+    <input type="date" name="from_date">
+  </label>
+
+  <label>
+    To date:<br>
+    <input type="date" name="to_date">
+  </label>
+
+  <button type="submit">Search</button>
+</form>
+
+<%- include('partials/footer') %>

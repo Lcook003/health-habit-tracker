@@ -1,0 +1,56 @@
+1. Outline
+
+This project is a simple Health Habit Tracker whose entire job is to show that I can connect the dots between Node.js, Express, EJS, and MySQL without overcomplicating things. The concept is intentionally light: you add a habit, you log it, you search it. Done. No login system, no drama, just the core features the coursework actually cares about.
+
+The app includes a home page, an about page, a list of habits, a form to create new habits, a form to log daily entries, and a search page that pulls filtered results straight from the database. Everything gets stored in a MySQL database called health, with two linked tables (habits and habit_logs).
+
+The whole point here is not to reinvent fitness tracking. It’s to prove that routes work, forms save data, SQL queries fire correctly, and EJS templates show everything cleanly. In other words: a focused, functional build that ticks every compulsory box without wasting time.
+
+2. Architecture
+
+See Architecture-Diagram.png
+
+The app uses a simple three-layer setup. The browser sends requests to an Express server running on Node.js, which decides what needs to happen for each route (/habits, /logs/new, /search, and so on). When data is needed, the server talks to a MySQL database using a promise-based connection pool from mysql2. Views are rendered with EJS, which mixes HTML with whatever data the database returns. Static files like CSS sit in the public folder. It’s a clean loop: browser ↔ server ↔ database.
+
+3. Data Model
+
+The database is intentionally minimal. The habits table stores each habit with an ID, name, optional description, and a timestamp. The habit_logs table stores daily entries and includes its own ID, a habit_id that points back to the habits table, the log date, optional notes, and a timestamp. Because one habit can have many logs, the foreign key creates a simple one-to-many relationship. This structure is enough to support listing habits, adding logs, and searching across them.
+
+4. User Functionality
+
+Home Page
+Shows a short intro and links to the main parts of the app. Nothing fancy, just an orienting point for the user and the marker.
+
+About Page
+Explains what the app is, why it exists, and how it matches the coursework requirements. This keeps the brief happy.
+
+Habits List
+Displays all habits stored in the database. Each item shows the name, description, and creation date. This proves basic database reading + EJS rendering.
+
+Add Habit Form
+Lets the user create a new habit. Submissions are validated (name required) and stored in the habits table with a parameterised SQL query.
+
+Add Log Form
+Allows the user to log an entry for a selected habit. The dropdown list of habits comes from the DB, and successful submissions insert a row into habit_logs.
+
+Search Logs
+The user can search logs by habit name or date range. The server builds a dynamic SQL query based on the filters the user picks. Results show the log date, habit name, notes, and timestamp. This satisfies the “search with database interaction” requirement directly.
+
+5. Advanced Techniques
+
+Even though the app is intentionally simple, a few slightly “beyond basics” features make it more solid.
+
+Connection Pool + Async/Await
+Instead of creating a new database connection for every request, the app uses a MySQL promise-based connection pool. Using async/await keeps everything readable and avoids callback hell.
+
+Central Error Handling
+A small asyncHandler wrapper catches errors from async route handlers and passes them into Express’s error middleware. It’s a tiny helper that prevents crashes and keeps the user experience clean.
+
+Environment Variables
+Database credentials live in a .env file and are loaded with dotenv. This lets me switch environments (local vs server) without rewriting code.
+
+Parameterised SQL Queries
+Every SQL statement that uses user input relies on placeholder parameters (?) to avoid SQL injection and keep the database layer safe and tidy.
+
+Clear Route Separation
+Each route does one job — list, create, log, search - which keeps the code readable and avoids the “all logic in one file” chaos that basic demos sometimes fall into.

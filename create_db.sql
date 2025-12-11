@@ -1,0 +1,21 @@
+DROP DATABASE IF EXISTS health;
+CREATE DATABASE health;
+USE health;
+
+CREATE TABLE habits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE habit_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  habit_id INT NOT NULL,
+  log_date DATE NOT NULL,
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_habit
+    FOREIGN KEY (habit_id) REFERENCES habits(id)
+    ON DELETE CASCADE
+);

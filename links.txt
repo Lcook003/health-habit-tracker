@@ -1,0 +1,6 @@
+home=https://www.doc.gold.ac.uk/usr/115/
+about=https://www.doc.gold.ac.uk/usr/115/about
+habits=https://www.doc.gold.ac.uk/usr/115/habits
+add_habit=https://www.doc.gold.ac.uk/usr/115/habits/new
+add_log=https://www.doc.gold.ac.uk/usr/115/logs/new
+search=https://www.doc.gold.ac.uk/usr/115/search

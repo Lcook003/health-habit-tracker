@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<h2>Add Habit</h2>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/habits/new" method="POST" class="form">
+  <label>
+    Habit name:<br>
+    <input type="text" name="name" required>
+  </label>
+
+  <label>
+    Description (optional):<br>
+    <textarea name="description" rows="3"></textarea>
+  </label>
+
+  <button type="submit">Save Habit</button>
+</form>
+
+<%- include('partials/footer') %>

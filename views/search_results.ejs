@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<h2>Search Results</h2>
+
+<p><a href="/search">New search</a></p>
+
+<% if (logs.length === 0) { %>
+  <p>No logs found for those criteria.</p>
+<% } else { %>
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Habit</th>
+        <th>Notes</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% logs.forEach(log => { %>
+        <tr>
+          <td><%= log.log_date.toISOString().slice(0, 10) %></td>
+          <td><%= log.habit_name %></td>
+          <td><%= log.notes || '' %></td>
+          <td><%= log.created_at.toISOString().slice(0, 10) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>
